@@ -1,0 +1,28 @@
+{
+  "background": "#0b1220",
+  "darkBackground": true,
+  "audio": "ambient",
+  "edgeToEdge": true,
+  "keepAwake": false,
+  "store": {
+    "bridge": "AndroidBilling",
+    "pageProduct": "full_unlock",
+    "productID": "com.taugustincst.keepthelight.full_unlock"
+  },
+  "web": {
+    "root": ".",
+    "include": [
+      "index.html",
+      "manifest.webmanifest",
+      "privacy.html",
+      "*.css",
+      "css/**",
+      "js/**",
+      "icons/**",
+      "fonts/**",
+      "img/**",
+      "audio/**",
+      "sound/**"
+    ]
+  }
+}
