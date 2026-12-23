@@ -111,10 +111,18 @@
   }, true);
 
   // ---- a game, not a web page: no text selection, no long-press menus ----
-  var style = document.createElement('style');
-  style.textContent = '*{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}' +
+  var css = '*{-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}' +
     'html{-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}' +
     'input,textarea{-webkit-user-select:text;user-select:text}';
-  if (document.documentElement) document.documentElement.appendChild(style);
-  else document.addEventListener('DOMContentLoaded', function () { document.head.appendChild(style); });
+  try {   // not blocked by a page's own content security policy
+    var sheet = new CSSStyleSheet();
+    sheet.replaceSync(css);
+    document.adoptedStyleSheets = [sheet];
+  } catch (e) {   // before iOS 16.4
+    document.addEventListener('DOMContentLoaded', function () {
+      var style = document.createElement('style');
+      style.textContent = css;
+      document.head.appendChild(style);
+    });
+  }
 })();
